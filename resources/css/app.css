@@ -1,0 +1,103 @@
+.navbar-brand img {
+    margin-left: 50%;
+    height: 50px;
+    width: auto;
+    display: flex;
+}
+
+/* Login page custom theme: green and black */
+.login-wrapper {
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: #009440;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    padding: 2.5rem 2rem;
+    color: #e6ffe6;
+    border: 2px solid #1db954;
+}
+
+.login-box h2 {
+    color: #1db954;
+    font-weight: bold;
+}
+
+.form-label,
+.form-check-label {
+    color: #000000;
+}
+
+.form-control {
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #1db954;
+}
+
+.form-control:focus {
+    border-color: #1db954;
+    box-shadow: 0 0 0 0.2rem rgba(29, 185, 84, 0.25);
+}
+
+.btn-primary {
+    background: #1db954;
+    border: none;
+    color: #111;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: #17a74a;
+    color: #fff;
+}
+
+.btn-link {
+    color: #1db954;
+}
+
+.btn-link:hover {
+    color: #17a74a;
+    text-decoration: underline;
+}
+
+.invalid-feedback {
+    color: #ff4d4d;
+}
+.stat-card {
+    border-radius: 1rem;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e0e0;
+    transition: transform 0.15s ease-in-out;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 1.5rem;
+    color: #2e7d32; /* Vert foncé pour le texte */
+}
+
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+.stat-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+    text-align: center;
+}
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+.stat-details {
+    font-size: 1rem;
+    color: #666;
+}
