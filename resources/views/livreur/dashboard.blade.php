@@ -21,6 +21,22 @@
 
             <h5>Mes Commandes Assignées</h5>
 
+            <div class="mb-4">
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="width: 100px;">
+                        Export
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="exportDropdown">
+                        <li><a class="dropdown-item" href="{{ route('livreur.orders.export') }}">
+                            <i class="fas fa-file-excel me-2"></i>Excel
+                        </a></li>
+                        <li><a class="dropdown-item" href="{{ route('livreur.orders.exportTxt') }}">
+                            <i class="fas fa-file-alt me-2"></i>Texte
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+
             @if($orders->count() > 0)
             <div class="table-responsive">
                 <table class="table table-striped">

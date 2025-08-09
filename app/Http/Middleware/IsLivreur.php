@@ -10,8 +10,10 @@ class IsLivreur
     public function handle($request, Closure $next)
     {
         if (Auth::check() && Auth::user()->role === 'livreur') {
+            
             return $next($request);
         }
+        
         abort(403, 'Unauthorized');
     }
 }

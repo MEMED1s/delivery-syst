@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
@@ -114,5 +115,61 @@ class AdminController extends Controller
     {
         $user->delete();
         return redirect()->route('admin.users')->with('success', 'Utilisateur supprimé !');
+    }
+
+    /**
+     * Exporter la liste des utilisateurs au format Excel
+     */
+    public function exportUsersExcel()
+    {
+        $users = \App\Models\User::all();
+
+        // Créer le contenu CSV
+        $csv = "Nom,Email,Rôle,Statut,Date de création\n";
+        
+        foreach ($users as $user) {
+            $csv .= '"' . str_replace('"', '""', $user->name) . '",';
+            $csv .= '"' . str_replace('"', '""', $user->email) . '",';
+            $csv .= '"' . $user->role . '",';
+            $csv .= '"' . ($user->status ?? 'actif') . '",';
+            $csv .= '"' . $user->created_at->format('d/m/Y H:i') . '"';
+            $csv .= "\n";
+        }
+
+        $fileName = 'utilisateurs_' . now()->format('Ymd_His') . '.csv';
+
+        return response($csv)
+            ->header('Content-Type', 'text/csv; charset=UTF-8')
+            ->header('Content-Disposition', 'attachment; filename="' . $fileName . '"');
+    }
+
+    /**
+     * Exporter la liste des utilisateurs au format texte
+     */
+    public function exportUsersTxt()
+    {
+        $users = \App\Models\User::all();
+
+        $lines = [];
+        $lines[] = str_pad('Nom', 25) .
+                   str_pad('Email', 35) .
+                   str_pad('Rôle', 12) .
+                   str_pad('Date création', 20);
+        $lines[] = str_repeat('=', 92); // ligne de séparation
+
+        foreach ($users as $user) {
+            $lines[] =
+                str_pad(Str::limit($user->name, 23), 25) .
+                str_pad(Str::limit($user->email, 33), 35) .
+                str_pad($user->role, 12) .
+                str_pad($user->created_at->format('d/m/Y H:i'), 20);
+        }
+
+        $content = implode("\n", $lines);
+        $fileName = 'utilisateurs_' . now()->format('Ymd_His') . '.txt';
+
+        return response($content)
+            ->header('Content-Type', 'text/plain')
+            ->header('Content-Disposition', 'attachment; filename="' . $fileName . '"');
     }
 }
