@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\LivreurController;
 use App\Http\Controllers\Admin\OrderController;
+
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
@@ -36,6 +37,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/admin/orders/export-txt', [OrderController::class, 'exportOrdersTxt'])->name('admin.orders.exportTxt');
         Route::get('/admin/users/export', [AdminController::class, 'exportUsersExcel'])->name('admin.users.export');
         Route::get('/admin/users/export-txt', [AdminController::class, 'exportUsersTxt'])->name('admin.users.exportTxt');
+        
+
     });
 });
 
